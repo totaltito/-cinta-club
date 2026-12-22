@@ -4,7 +4,7 @@
 
 Este proyecto parte de [oktanon/stickers-audio](https://github.com/oktanon/stickers-audio), del que conserva inicialmente el motor Flutter de edición, renderizado y procesamiento de audio.
 
-> Estado: preparación de la identidad visual y rediseño de la experiencia principal. La interfaz Cinta Club está en desarrollo.
+> Estado: primera pantalla principal implementada en Flutter. La importación y previsualización de medios, la carga de audio propio y la vista de videoteca están conectadas; el flujo de renderizado final de «Grabar cinta» todavía está pendiente de integración.
 
 ## La idea
 
@@ -50,11 +50,24 @@ Tipografías previstas: Caveat para el título y VT323 para controles y textos d
 ## Base técnica
 
 - Flutter y Dart.
+- Tipografías Caveat y VT323 mediante Google Fonts.
 - Renderizado de stickers a 512 × 512.
 - Procesamiento de audio y video mediante componentes Flutter y nativos de Android.
 - Se conservarán los módulos existentes siempre que sean compatibles con la experiencia y los requisitos de Cinta Club.
 
 La entrega de stickers con sonido depende de mecanismos específicos del proyecto base y puede no ser compatible con todos los flujos o versiones de WhatsApp. Debe tratarse como una función experimental hasta completar pruebas reales en dispositivos y cuentas de prueba. No se presenta como una capacidad garantizada de la API oficial de WhatsApp.
+
+## Estado de implementación
+
+- [x] Carcasa visual del reproductor VHS y canvas de previsualización.
+- [x] Botonera estilo estéreo casetera.
+- [x] Importación de video y foto con previsualización.
+- [x] Importación de audio local del usuario, sin sonidos precargados.
+- [x] Vista de videoteca con packs existentes como cintas en un rack.
+- [ ] Integrar el botón «Grabar cinta» con el flujo de recorte, renderizado y guardado del motor original.
+- [ ] Aplicar el efecto VHS al archivo final y completar las pruebas de exportación.
+
+La pantalla actual es una primera iteración funcional de la interfaz; el botón de grabación informa que la integración del render está pendiente y no simula una exportación terminada.
 
 ## Desarrollo
 
