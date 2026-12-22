@@ -410,7 +410,6 @@ class _VhsDeck extends StatelessWidget {
     required this.busy,
     required this.onTapLoad,
     this.showScanlines = true,
-    this.showScanlines = true,
   });
 
   final VideoPlayerController? controller;
@@ -419,7 +418,6 @@ class _VhsDeck extends StatelessWidget {
   final bool busy;
   final bool showScanlines;
   final VoidCallback onTapLoad;
-  final bool showScanlines;
 
   @override
   Widget build(BuildContext context) {
