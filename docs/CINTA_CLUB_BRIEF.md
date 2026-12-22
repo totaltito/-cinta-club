@@ -3,32 +3,31 @@
 **Documento de preparación**  
 **Plataforma inicial:** Android  
 **Idioma:** español  
-**Estado:** definición visual y funcional
+**Estado:** dirección visual y funcional acordada
 
 ## 1. Concepto
 
-Cinta Club transforma fotos y videos en stickers con apariencia de grabación VHS de los años noventa. La interfaz debe sentirse como una videocámara/casetera: directa, nostálgica, táctil y fácil de entender.
+Cinta Club transforma fotos y videos en stickers con el encanto de una sala de estar de principios de los 2000: un reproductor VHS, un estéreo casetera y un rack de TV donde se guardan las cintas. No debe parecer un panel digital moderno disfrazado de retro; la interfaz debe sentirse como objetos físicos reinterpretados para una app móvil.
 
 Microcopy de referencia:
 - «Mete una cinta»
 - «Rebobinando…»
 - «Grabando cinta»
 - «Cinta lista»
+- «Sin casete»
+- «Carga tu propio sonido»
 
-## 2. Pantalla principal: orden obligatorio
+## 2. Metáfora visual y estructura
 
-1. Título tipo etiqueta de cinta.
-2. Visor/canvas cuadrado 512 × 512 dentro de un marco.
-3. Controles en tres columnas: 📼 Video, 📷 Foto, ▶ Play.
-4. Slider «Inicio __ s» con valor en vivo.
-5. Slider «Duración __ s» con valor en vivo.
-6. Sección «Casetes de sonido» con botones de selección.
-7. Acción «🎙 Importar tu audio».
-8. Checkbox «Grabar efecto VHS en el sticker».
-9. Botón principal «● Grabar cinta».
-10. Mensaje de estado.
-11. Sección «Videoteca» con cintas guardadas.
-12. Botón «Enviar a WhatsApp».
+La pantalla es una composición vertical de tres objetos relacionados:
+
+1. **Etiqueta superior:** nombre Cinta Club como etiqueta adhesiva pegada a la carcasa.
+2. **Reproductor VHS:** el visor de video debe parecer la pantalla frontal de una videograbadora/reproductor VHS de sobremesa. El video se ve dentro de una ventana con cristal oscuro, bisel grueso, pequeñas marcas de uso, indicador REC y detalles mecánicos discretos. La pantalla sigue siendo un canvas cuadrado lógico de 512 × 512.
+3. **Estéreo casetera:** debajo del visor, la botonera principal debe parecer un equipo estéreo/casetera compacto. Botones físicos para importar video, importar foto, play/pausa, rebobinar y avanzar cuando corresponda. Los controles de inicio y duración deben parecer diales o deslizadores mecánicos, pero seguir siendo fáciles de tocar y leer.
+4. **Audio del usuario:** no incluir pistas, efectos ni sonidos preinstalados. La app comienza sin casetes de sonido. El usuario importa sus propios archivos de audio desde el dispositivo. Mostrar un estado vacío atractivo, por ejemplo «SIN CASete» / «Carga tu propio sonido», y una acción clara «🎙 Cargar sonido». Tras importar, mostrar el nombre del archivo y controles para escucharlo, reemplazarlo o quitarlo.
+5. **Grabación:** el botón «● Grabar cinta» debe sentirse como el botón físico principal del equipo, con confirmación visual y estado de grabación.
+6. **Rack de TV / videoteca:** la videoteca ocupa la zona inferior y debe parecer la parte baja de un mueble rack de televisión de los años 2000. Las cintas guardadas se muestran como pequeños casetes VHS en estantes o compartimentos. Cada uno puede tener una etiqueta con título, fecha o duración. La colección debe poder desplazarse verticalmente sin perder accesibilidad.
+7. **Compartir:** «Enviar a WhatsApp» aparece integrado en la zona de la videoteca o al abrir una cinta guardada, sin competir visualmente con el botón de grabación.
 
 ## 3. Sistema visual
 
@@ -44,7 +43,7 @@ Microcopy de referencia:
 - Canvas vacío: `#1b2a8f`
 - Blanco: `#ffffff`
 
-No agregar otros colores de acento.
+No agregar otros colores de acento. Los materiales pueden usar variaciones de luz/sombra derivadas de los mismos tonos, sin introducir nuevos colores.
 
 ### Tipografía
 
@@ -60,85 +59,112 @@ No agregar otros colores de acento.
 - Padding horizontal: 12 px.
 - Respetar safe areas del dispositivo.
 - Tema exclusivamente oscuro.
+- Mantener una jerarquía clara: reproductor primero, estéreo casetera después, rack/videoteca abajo.
 
-## 4. Visor VHS
+## 4. Reproductor VHS
 
-- Marco: borde de 10 px, color `#15141a`, radio 18 px, fondo negro.
+- Marco inspirado en un VCR de sobremesa: bisel ancho, esquinas redondeadas y una pequeña línea de separación entre carcasa y pantalla.
+- Ventana de imagen con borde oscuro de 10 px, radio 18 px y fondo negro.
 - Canvas lógico: 512 × 512; adaptado al ancho disponible.
-- Scanlines superpuestas, sin capturar eventos de puntero.
-- Indicador REC en la esquina superior izquierda, rojo, con sombra negra.
+- Scanlines sutiles superpuestas, sin capturar eventos de puntero.
+- Indicador REC arriba a la izquierda, rojo, con sombra negra.
+- Detalles físicos discretos: tornillos sugeridos, ranura de cinta, pequeña ventana/LED y marcas de uso. No saturar ni tapar la imagen.
 - Estado vacío: pintar directamente en canvas el fondo `#1b2a8f` y el texto blanco «SIN CINTA».
-- Efecto opcional: bandas oscuras semitransparentes cada 8 px, timestamp naranja «22 DIC 1996» abajo a la derecha y «● REC» rojo arriba a la izquierda.
+- Efecto opcional de imagen: bandas oscuras semitransparentes cada 8 px, timestamp naranja «22 DIC 1996» abajo a la derecha y «● REC» rojo arriba a la izquierda.
+- El efecto VHS exportado solo se aplica si el usuario lo activa; el overlay de previsualización no debe confundirse con el render final.
 
-El efecto debe aplicarse al contenido exportado solo si el usuario activa la opción; el overlay de previsualización no debe confundirse con el render final.
+## 5. Estéreo casetera y controles
 
-## 5. Comportamiento de controles
+La botonera debe leerse visualmente como un estéreo casetera de los años 90/2000, no como una cuadrícula genérica de botones de app.
 
-- Video: seleccionar un archivo de video compatible.
-- Foto: seleccionar una imagen.
-- Play: reproducir/pausar la previsualización cuando exista contenido.
+- Botones físicos diferenciados para `VIDEO`, `FOTO`, `PLAY/PAUSA`, `REW` y `FF` cuando la acción sea aplicable.
+- Botones con relieve, bisel inferior y respuesta táctil clara.
+- Inicio y duración con escala visible y valor numérico en vivo. La estética puede recordar a potenciómetros o controles deslizantes del equipo, pero el área táctil debe ser amplia.
+- Evitar controles decorativos que parezcan interactivos si no realizan una acción.
+- No sacrificar contraste, legibilidad ni accesibilidad por el realismo.
+
+## 6. Audio: solo archivos del usuario
+
+- No empaquetar música, efectos, loops, samples ni casetes de demostración preinstalados.
+- El estado inicial de audio es vacío.
+- Acción principal: «🎙 Cargar sonido».
+- Permitir importar formatos admitidos por el motor existente y mostrar errores claros para formatos no compatibles.
+- Tras cargar: mostrar nombre de archivo, duración y controles de reproducir/pausar, reemplazar y quitar.
+- Mantener el recorte de audio y la sincronización con el video cuando el motor lo permita.
+- No crear una biblioteca de sonidos incluida con la app. La videoteca contiene las creaciones del usuario, no una colección de audio de fábrica.
+
+## 7. Rack de TV y videoteca
+
+- La zona inferior evoca el mueble rack bajo una televisión CRT de principios de los 2000.
+- Usar compartimentos/estantes horizontales con profundidad visual sutil, cantos, pequeñas sombras y separadores.
+- Las creaciones se representan como cintas VHS en miniatura, con etiqueta legible.
+- Variar ligeramente la inclinación de algunas cintas y la posición de las etiquetas para dar naturalidad; no variar el tamaño de las áreas táctiles.
+- Estados: videoteca vacía con invitación a grabar la primera cinta; videoteca con cintas; carga/progreso; error de lectura.
+- Cada cinta debe poder seleccionarse y abrir una vista de detalle con previsualización, fecha/duración si existe y acciones disponibles.
+- La colección debe ser usable con scroll y con lectores de pantalla.
+
+## 8. Imperfecciones humanas: reglas de acabado
+
+El diseño debe sentirse usado, querido y real, no perfectamente simétrico ni generado en serie. Introducir pequeñas imperfecciones deliberadas:
+
+- Etiquetas adhesivas con rotación leve y variable, nunca más de unos pocos grados.
+- Tornillos, marcas de roce, polvo muy sutil, líneas de molde y pequeñas diferencias de alineación entre piezas.
+- Algún botón puede quedar uno o dos píxeles desfasado respecto a la retícula, siempre que no afecte su área interactiva.
+- Bordes con desgaste mínimo y sombras no totalmente uniformes.
+- Cintas del rack con inclinaciones discretas y etiquetas escritas/pegadas con pequeñas variaciones.
+- Pequeñas diferencias de espaciado visual para evitar una simetría excesivamente clínica.
+
+**Límites obligatorios:**
+- La imperfección solo afecta a la capa visual, nunca al layout funcional ni al hitbox.
+- No rotar ni deformar el texto de controles hasta dificultar su lectura.
+- No mover componentes interactivos fuera de su retícula de accesibilidad.
+- Mantener tamaños táctiles cómodos, contraste suficiente, foco visible y comportamiento predecible.
+- No añadir ruido, grano ni desgaste sobre el contenido original del usuario salvo que active el efecto VHS exportable.
+
+## 9. Comportamiento y textos
+
+- Video: elegir un archivo de video compatible y mostrarlo en el reproductor VHS.
+- Foto: elegir una imagen y mostrarla en el visor.
+- Play/Pausa: reproducir o pausar la previsualización.
+- REW/FF: desplazar la posición de reproducción en incrementos claros, si el medio lo permite.
 - Inicio: ajustar el punto inicial del fragmento.
 - Duración: ajustar la duración dentro de los límites reales del medio y del motor.
-- Casetes: seleccionar una pista de audio predefinida.
-- Importar audio: seleccionar un archivo local compatible.
+- Cargar sonido: elegir un archivo local del usuario; no ofrecer sonidos de fábrica.
 - Efecto VHS: activar/desactivar los efectos en el sticker generado.
 - Grabar cinta: renderizar y guardar el resultado; mostrar progreso y errores comprensibles.
-- Videoteca: listar los resultados locales y permitir abrirlos/compartirlos.
+- Videoteca: listar resultados locales como cintas en el rack.
 - Enviar a WhatsApp: usar una ruta de exportación compatible y probada en el dispositivo.
 
-## 6. Reglas de interfaz para botones
+## 10. Criterios de aceptación iniciales
 
-Estilo base acordado:
-
-```css
-button {
-  font: 20px VT323, monospace;
-  background: #3d3b47;
-  color: #eee9dc;
-  border: 0;
-  border-bottom: 5px solid #15141a;
-  border-radius: 6px;
-  padding: 9px;
-  cursor: pointer;
-  text-align: center;
-}
-
-button:active {
-  border-bottom-width: 1px;
-}
-
-button:disabled {
-  opacity: .4;
-}
-```
-
-En Flutter, reproducir esta sensación con widgets y estados equivalentes; no introducir CSS en la app nativa.
-
-## 7. Criterios de aceptación iniciales
-
-- La pantalla principal respeta el orden de bloques indicado.
+- La pantalla se reconoce como reproductor VHS + estéreo casetera + rack de TV, no como una app genérica con skin retro.
 - Toda la interfaz visible está en español.
-- No aparece un tema claro ni colores de acento fuera de la paleta.
+- Solo existe tema oscuro y se respeta la paleta aprobada.
 - El visor vacío muestra «SIN CINTA» dibujado en el canvas.
-- Los sliders muestran su valor actualizado.
+- No hay pistas, efectos ni sonidos preinstalados.
+- El usuario puede importar, escuchar, reemplazar y quitar su propio audio.
+- Los controles de estéreo son funcionales y accesibles.
+- La videoteca se percibe como la parte inferior del rack de TV y permite abrir cintas.
+- Las imperfecciones visuales no afectan hitboxes, alineación funcional, legibilidad ni accesibilidad.
+- Los sliders muestran valores actualizados.
 - Los estados de carga, grabación, éxito y error son visibles.
-- El usuario puede volver a abrir un sticker guardado en la videoteca.
 - El efecto VHS se refleja en el archivo generado cuando está activado.
 - La exportación se prueba en Android real; no se asume compatibilidad universal de stickers con sonido.
 
-## 8. Secuencia de implementación
+## 11. Secuencia de implementación
 
 1. Fijar idioma y tema oscuro.
 2. Incorporar Caveat y VT323.
-3. Crear la pantalla principal y sus componentes visuales.
-4. Conectar importación de foto/video y previsualización.
-5. Conectar trim de inicio/duración.
-6. Conectar selección e importación de audio.
+3. Crear el reproductor VHS como componente visual y canvas.
+4. Crear la botonera de estéreo casetera y conectar importación/controles.
+5. Eliminar cualquier selector o preset de audio preinstalado; implementar estado vacío y carga de audio local.
+6. Conectar trim de inicio/duración y sincronización.
 7. Implementar render VHS en el resultado exportado.
-8. Integrar videoteca y exportación/compartición.
-9. Ejecutar pruebas de compilación y pruebas manuales en Android.
+8. Crear el rack inferior y la videoteca de cintas guardadas.
+9. Integrar exportación/compartición.
+10. Ejecutar pruebas de compilación y pruebas manuales en Android.
 
-## 9. Notas de mantenimiento
+## 12. Notas de mantenimiento
 
 - Mantener el motor de renderizado y audio existente mientras cumpla los requisitos.
 - No cambiar el identificador de paquete ni el nombre interno Dart sin una migración planificada.
