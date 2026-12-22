@@ -18,6 +18,7 @@ class CropPage extends StatefulWidget {
   final String imagePath;
   final bool returnCrop;
   final String? attachedAudioSource;
+  final bool vhsEffect;
   final GlobalKey<ExtendedImageEditorState> editorKey = GlobalKey<ExtendedImageEditorState>();
 
   CropPage({
@@ -26,6 +27,7 @@ class CropPage extends StatefulWidget {
     required this.imagePath,
     this.returnCrop = false,
     this.attachedAudioSource,
+    this.vhsEffect = true,
     super.key,
   });
 
