@@ -31,6 +31,9 @@ class VideoCropPage extends StatefulWidget {
   final bool? initialKeepAudio;
   final bool openAudioSheetOnStart;
   final int? maxInitialClipMs;
+  final String? attachedAudioSource;
+  final int? initialStartMs;
+  final int? initialDurationMs;
 
   const VideoCropPage({
     required this.pack,
@@ -40,6 +43,9 @@ class VideoCropPage extends StatefulWidget {
     this.initialKeepAudio,
     this.openAudioSheetOnStart = false,
     this.maxInitialClipMs,
+    this.attachedAudioSource,
+    this.initialStartMs,
+    this.initialDurationMs,
     super.key,
   });
 
@@ -211,9 +217,12 @@ class _VideoCropPageState extends State<VideoCropPage> {
         .then((_) {
           if (mounted) {
             final durMs = _controller?.value.duration.inMilliseconds ?? 0;
-            final maxClip = widget.maxInitialClipMs;
-            if (maxClip != null && durMs > maxClip && maxClip > 0) {
-              _range = RangeValues(0.0, (maxClip / durMs).clamp(0.02, 1.0));
+            final requestedStart = (widget.initialStartMs ?? 0).clamp(0, math.max(0, durMs - 500));
+            final requestedDuration = widget.initialDurationMs ?? widget.maxInitialClipMs;
+            if (durMs > 0 && requestedDuration != null && requestedDuration > 0) {
+              final start = requestedStart.toDouble();
+              final end = math.min(durMs.toDouble(), start + requestedDuration.clamp(500, maxSoundStickerMs));
+              _range = RangeValues((start / durMs).clamp(0.0, 1.0), (end / durMs).clamp(0.02, 1.0));
             }
             setState(() {
               _ready = true;
@@ -668,10 +677,10 @@ class _VideoCropPageState extends State<VideoCropPage> {
           mediaPath: output,
           type: StickerMediaType.video,
           returnResult: widget.returnResult,
-          originalAudioSource: (!_isGif && _hasAudio) ? widget.imagePath : null,
-          originalAudioStartMs: (!_isGif && _hasAudio) ? trimStartMs : null,
-          originalAudioEndMs: (!_isGif && _range.end > _range.start && _hasAudio) ? clampedTrimEndMs : null,
-          autoAttachAudio: !_isGif && _hasAudio && _keepAudio,
+          originalAudioSource: widget.attachedAudioSource ?? ((!_isGif && _hasAudio) ? widget.imagePath : null),
+          originalAudioStartMs: widget.attachedAudioSource != null ? 0 : ((!_isGif && _hasAudio) ? trimStartMs : null),
+          originalAudioEndMs: widget.attachedAudioSource != null ? null : ((!_isGif && _range.end > _range.start && _hasAudio) ? clampedTrimEndMs : null),
+          autoAttachAudio: widget.attachedAudioSource != null || (!_isGif && _hasAudio && _keepAudio),
           openAudioSheetOnStart: widget.openAudioSheetOnStart && (_isGif || !_hasAudio),
         ),
       );
