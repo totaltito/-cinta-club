@@ -526,7 +526,7 @@ class _StereoPanel extends StatelessWidget {
             ),
             const SizedBox(height: 13),
             _SliderRow(label: 'INICIO', value: startSeconds, max: maxDuration, suffix: 's', onChanged: onStartChanged),
-            _SliderRow(label: 'DURACIÓN', value: durationSeconds.clamp(1, maxDuration), max: maxDuration, suffix: 's', onChanged: onDurationChanged),
+            _SliderRow(label: 'DURACIÓN', value: durationSeconds.clamp(1, maxDuration).toDouble(), max: maxDuration, suffix: 's', onChanged: onDurationChanged),
             const SizedBox(height: 9),
             Container(
               padding: const EdgeInsets.all(10),
@@ -636,7 +636,7 @@ class _SliderRow extends StatelessWidget {
               overlayColor: _orange.withOpacity(.15),
               trackHeight: 3,
             ),
-            child: Slider(value: value.clamp(0, safeMax), min: 0, max: safeMax, onChanged: onChanged),
+            child: Slider(value: value.clamp(0, safeMax).toDouble(), min: 0, max: safeMax, onChanged: onChanged),
           ),
         ),
         SizedBox(width: 48, child: Text('${value.toStringAsFixed(1)}$suffix', textAlign: TextAlign.end, style: const TextStyle(color: _orange, fontSize: 16))),
