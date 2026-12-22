@@ -338,6 +338,6 @@ class EditArguments {
     this.maxInitialClipMs,
     this.initialStartMs,
     this.initialDurationMs,
-    this.vhsEffect = true,
+    this.vhsEffect = false,
   });
 }
