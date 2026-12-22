@@ -1,14 +1,18 @@
 # Cinta Club 📼
 
-**Cinta Club** es una aplicación Android para convertir fotos y videos en stickers con estética de videocámara VHS. Este proyecto parte de [oktanon/stickers-audio](https://github.com/oktanon/stickers-audio), del que conserva inicialmente el motor Flutter de edición, renderizado y procesamiento de audio.
+**Cinta Club** es una aplicación Android para convertir fotos y videos en stickers, con una interfaz inspirada en un reproductor VHS, un estéreo casetera y el rack de una TV de principios de los 2000.
+
+Este proyecto parte de [oktanon/stickers-audio](https://github.com/oktanon/stickers-audio), del que conserva inicialmente el motor Flutter de edición, renderizado y procesamiento de audio.
 
 > Estado: preparación de la identidad visual y rediseño de la experiencia principal. La interfaz Cinta Club está en desarrollo.
 
 ## La idea
 
-Mete una foto o un video, elige un casete de sonido, ajusta el fragmento y graba tu sticker. Guarda tus creaciones en la videoteca y compártelas desde allí.
+Carga una foto o un video, importa tu propio sonido, ajusta el fragmento y graba tu sticker. Tus creaciones quedan guardadas como cintas VHS en la videoteca, representada como el mueble rack bajo una televisión de los 2000.
 
-La experiencia visual toma referencias de las videocámaras y cintas VHS de los años noventa: visor cuadrado, scanlines, indicador REC, controles físicos y etiquetas de casete.
+**Cinta Club no incluye sonidos preinstalados:** cada usuario carga sus propios archivos de audio.
+
+La experiencia visual combina un reproductor VHS de sobremesa, una botonera de estéreo casetera y una videoteca-rack. El acabado tendrá pequeñas imperfecciones visuales —etiquetas levemente torcidas, marcas de uso y desalineamientos mínimos— sin afectar la legibilidad, los controles ni la accesibilidad.
 
 ## Plataforma e idioma
 
@@ -35,14 +39,13 @@ Tipografías previstas: Caveat para el título y VT323 para controles y textos d
 
 ## Flujo principal previsto
 
-1. Importar un video o una foto.
-2. Previsualizar el contenido en el visor VHS.
-3. Ajustar inicio y duración.
-4. Elegir un casete de sonido o importar audio.
-5. Activar o desactivar el efecto VHS.
-6. Grabar y generar el sticker.
-7. Guardarlo en la videoteca.
-8. Compartirlo mediante las opciones disponibles en Android/WhatsApp.
+1. Importar un video o una foto al reproductor VHS.
+2. Previsualizar y ajustar inicio y duración desde la botonera del estéreo casetera.
+3. Cargar un archivo de sonido propio (sin biblioteca de audio preinstalada).
+4. Activar o desactivar el efecto VHS.
+5. Grabar y generar el sticker.
+6. Guardarlo en la videoteca-rack.
+7. Compartirlo mediante las opciones disponibles en Android/WhatsApp.
 
 ## Base técnica
 
