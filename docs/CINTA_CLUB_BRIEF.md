@@ -47,9 +47,10 @@ No agregar otros colores de acento. Los materiales pueden usar variaciones de lu
 
 ### Tipografía
 
-- Título principal: Caveat 700, 34 px, estilo manuscrito/cursiva.
-- Resto de interfaz: VT323, 20 px, monospace.
-- Indicador REC: VT323, 24 px.
+- Título principal: Lobster, 34 px, estilo manuscrito/display.
+- Resto de interfaz: Roboto Mono, 20 px, monospace.
+- Indicador REC: Roboto Mono, 24 px.
+- Usar las fuentes locales ya incluidas en `assets/fonts` para que la app funcione sin conexión.
 - Texto overlay del canvas: monospace, 38 px.
 
 ### Layout
