@@ -51,6 +51,7 @@ class EditPage extends StatefulWidget {
   final int? originalAudioEndMs;
   final bool autoAttachAudio;
   final bool openAudioSheetOnStart;
+  final bool vhsEffect;
 
   const EditPage(
     this.pack,
@@ -65,6 +66,7 @@ class EditPage extends StatefulWidget {
     this.originalAudioEndMs,
     this.autoAttachAudio = false,
     this.openAudioSheetOnStart = false,
+    this.vhsEffect = true,
   });
 
   static const routeName = "/edit";
@@ -675,7 +677,15 @@ class _EditPageState extends State<EditPage> {
                                             child: RepaintBoundary(
                                               key: _layersKey,
                                               child: Stack(
-                                                children: _layers.map((e) => Positioned.fill(child: e)).toList(),
+                                                children: [
+                                                  ..._layers.map((e) => Positioned.fill(child: e)),
+                                                  if (widget.vhsEffect)
+                                                    const Positioned.fill(
+                                                      child: IgnorePointer(
+                                                        child: CustomPaint(painter: _ExportVhsPainter()),
+                                                      ),
+                                                    ),
+                                                ],
                                               ),
                                             ),
                                           ),
@@ -1534,4 +1544,21 @@ abstract class EditorLayer extends Widget {
         throw Exception("Unsupported layer type");
     }
   }
+}
+
+
+/// Subtle scanlines rendered into the sticker export, not just painted over the UI.
+class _ExportVhsPainter extends CustomPainter {
+  const _ExportVhsPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = const Color(0x26000000);
+    for (double y = 0; y < size.height; y += 4) {
+      canvas.drawRect(Rect.fromLTWH(0, y, size.width, 1), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
