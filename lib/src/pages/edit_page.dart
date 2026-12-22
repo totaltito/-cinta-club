@@ -66,7 +66,7 @@ class EditPage extends StatefulWidget {
     this.originalAudioEndMs,
     this.autoAttachAudio = false,
     this.openAudioSheetOnStart = false,
-    this.vhsEffect = true,
+    this.vhsEffect = false,
   });
 
   static const routeName = "/edit";
