@@ -217,11 +217,10 @@ class _CintaClubPageState extends State<CintaClubPage> {
                           borderRadius: BorderRadius.circular(3),
                           boxShadow: const [BoxShadow(color: _bezel, offset: Offset(2, 3), blurRadius: 0)],
                         ),
-                        child: const Text(
+                        child: Text(
                           'CINTA CLUB',
-                          style: TextStyle(
+                          style: GoogleFonts.caveat(
                             color: _darkText,
-                            fontFamily: 'Caveat',
                             fontSize: 34,
                             fontWeight: FontWeight.w700,
                             height: 1,
