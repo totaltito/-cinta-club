@@ -7,8 +7,12 @@ import 'package:image_picker/image_picker.dart';
 import 'package:stickers/src/audio/audio_service.dart';
 import 'package:stickers/src/data/load_store.dart';
 import 'package:stickers/src/data/sticker_pack.dart';
+import 'package:stickers/src/dialogs/create_pack_dialog.dart';
 import 'package:stickers/src/globals.dart';
+import 'package:stickers/src/data/storage.dart';
+import 'package:stickers/src/pages/crop_page.dart';
 import 'package:stickers/src/pages/sticker_pack_page.dart';
+import 'package:stickers/src/pages/video_crop_page.dart';
 import 'package:video_player/video_player.dart';
 
 const _ink = Color(0xFF2B2A33);
@@ -171,6 +175,110 @@ class _CintaClubPageState extends State<CintaClubPage> {
     });
   }
 
+  Future<StickerPack?> _choosePack({required bool animated}) async {
+    final available = packs.where((pack) => pack.animated == animated && pack.stickers.length < 30).toList();
+    if (available.isEmpty) {
+      final created = await showDialog<StickerPack>(
+        context: context,
+        builder: (_) => CreatePackDialog(packs, initialAnimated: animated),
+      );
+      if (created != null) await savePacks(packs);
+      return created;
+    }
+
+    return showDialog<StickerPack>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: _panel,
+        title: Text(animated ? 'ELIGE UNA VIDEOTECA' : 'ELIGE UNA COLECCIÓN'),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              for (final pack in available)
+                ListTile(
+                  leading: const Icon(Icons.video_library, color: _orange),
+                  title: Text(pack.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  subtitle: Text('${pack.stickers.length}/30 cintas'),
+                  onTap: () => Navigator.of(dialogContext).pop(pack),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () async {
+              final created = await showDialog<StickerPack>(
+                context: dialogContext,
+                builder: (_) => CreatePackDialog(packs, initialAnimated: animated),
+              );
+              if (created != null) {
+                await savePacks(packs);
+                if (dialogContext.mounted) Navigator.of(dialogContext).pop(created);
+              }
+            },
+            child: const Text('NUEVA COLECCIÓN', style: TextStyle(color: _orange)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('CANCELAR'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _recordTape() async {
+    final path = _mediaPath;
+    if (path == null || _busy) return;
+    setState(() {
+      _busy = true;
+      _message = 'Preparando la grabadora…';
+    });
+    try {
+      await AudioService.stop();
+      final pack = await _choosePack(animated: !_isPhoto);
+      if (!mounted) return;
+      if (pack == null) {
+        setState(() {
+          _busy = false;
+          _message = 'Grabación cancelada';
+        });
+        return;
+      }
+      final controller = _video;
+      if (controller?.value.isPlaying == true) await controller!.pause();
+      final args = EditArguments(
+        pack: pack,
+        index: pack.stickers.length,
+        mediaPath: path,
+        type: _isPhoto ? StickerMediaType.picture : StickerMediaType.video,
+        originalAudioSource: _audioPath,
+        autoAttachAudio: _audioPath != null,
+        maxInitialClipMs: _isPhoto ? null : (_durationSeconds * 1000).round(),
+        initialStartMs: _isPhoto ? null : (_startSeconds * 1000).round(),
+        initialDurationMs: _isPhoto ? null : (_durationSeconds * 1000).round(),
+      );
+      final route = _isPhoto ? CropPage.routeName : VideoCropPage.routeName;
+      await Navigator.of(context).pushNamed(route, arguments: args);
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _message = 'De vuelta en el estudio';
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _message = 'No se pudo iniciar la grabación';
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error al abrir el editor: $error')),
+      );
+    }
+  }
+
   String _fileName(String path) => path.split(Platform.pathSeparator).last;
 
   @override
@@ -235,6 +343,7 @@ class _CintaClubPageState extends State<CintaClubPage> {
                     mediaPath: _mediaPath,
                     isPhoto: _isPhoto,
                     busy: _busy,
+                    showScanlines: _vhsEffect,
                     onTapLoad: _pickVideo,
                   ),
                   const SizedBox(height: 12),
@@ -268,9 +377,7 @@ class _CintaClubPageState extends State<CintaClubPage> {
                   const SizedBox(height: 12),
                   _RecordButton(
                     enabled: mediaReady && !_busy,
-                    onPressed: () => setState(() {
-                      _message = 'La grabadora está preparada; el render se conecta en la siguiente etapa';
-                    }),
+                    onPressed: _recordTape,
                   ),
                   const SizedBox(height: 8),
                   Center(
@@ -302,13 +409,17 @@ class _VhsDeck extends StatelessWidget {
     required this.isPhoto,
     required this.busy,
     required this.onTapLoad,
+    this.showScanlines = true,
+    this.showScanlines = true,
   });
 
   final VideoPlayerController? controller;
   final String? mediaPath;
   final bool isPhoto;
   final bool busy;
+  final bool showScanlines;
   final VoidCallback onTapLoad;
+  final bool showScanlines;
 
   @override
   Widget build(BuildContext context) {
@@ -368,7 +479,7 @@ class _VhsDeck extends StatelessWidget {
                             child: Text('SIN CINTA', style: TextStyle(color: _white, fontSize: 38, fontFamily: 'VT323')),
                           ),
                         ),
-                      const Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _ScanlinePainter()))),
+                      if (showScanlines) const Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _ScanlinePainter()))),
                       Positioned(
                         left: 10,
                         top: 9,
