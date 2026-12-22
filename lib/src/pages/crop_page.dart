@@ -272,6 +272,7 @@ class _CropPageState extends State<CropPage> with TickerProviderStateMixin {
             returnResult: widget.returnCrop,
             originalAudioSource: widget.attachedAudioSource,
             autoAttachAudio: widget.attachedAudioSource != null,
+            vhsEffect: widget.vhsEffect,
           ),
         );
       } finally {
@@ -317,6 +318,7 @@ class EditArguments {
   int? maxInitialClipMs;
   int? initialStartMs;
   int? initialDurationMs;
+  bool vhsEffect;
 
   EditArguments({
     required this.pack,
@@ -334,5 +336,6 @@ class EditArguments {
     this.maxInitialClipMs,
     this.initialStartMs,
     this.initialDurationMs,
+    this.vhsEffect = true,
   });
 }
