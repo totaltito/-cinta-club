@@ -259,6 +259,7 @@ class _CintaClubPageState extends State<CintaClubPage> {
         maxInitialClipMs: _isPhoto ? null : (_durationSeconds * 1000).round(),
         initialStartMs: _isPhoto ? null : (_startSeconds * 1000).round(),
         initialDurationMs: _isPhoto ? null : (_durationSeconds * 1000).round(),
+        vhsEffect: _vhsEffect,
       );
       final route = _isPhoto ? CropPage.routeName : VideoCropPage.routeName;
       await Navigator.of(context).pushNamed(route, arguments: args);
