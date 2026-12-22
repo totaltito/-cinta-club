@@ -4,7 +4,7 @@
 
 Este proyecto parte de [oktanon/stickers-audio](https://github.com/oktanon/stickers-audio), del que conserva inicialmente el motor Flutter de edición, renderizado y procesamiento de audio.
 
-> Estado: primera pantalla principal implementada en Flutter. La importación y previsualización de medios, la carga de audio propio y la vista de videoteca están conectadas; el flujo de renderizado final de «Grabar cinta» todavía está pendiente de integración.
+> Estado: flujo principal de grabación conectado al recorte y editor originales. La importación de foto/video, la carga de audio propio, la selección de colección y el guardado del sticker están integrados; falta validar compilación y pruebas en dispositivo.
 
 ## La idea
 
@@ -35,7 +35,7 @@ La experiencia visual combina un reproductor VHS de sobremesa, una botonera de e
 | Canvas vacío | `#1b2a8f` |
 | Blanco | `#ffffff` |
 
-Tipografías previstas: Caveat para el título y VT323 para controles y textos de interfaz.
+Tipografías incluidas en el repositorio: Lobster para la etiqueta de título y Roboto Mono para controles y textos. Se usan fuentes locales para que la interfaz no dependa de conexión de red.
 
 ## Flujo principal previsto
 
@@ -64,10 +64,11 @@ La entrega de stickers con sonido depende de mecanismos específicos del proyect
 - [x] Importación de video y foto con previsualización.
 - [x] Importación de audio local del usuario, sin sonidos precargados.
 - [x] Vista de videoteca con packs existentes como cintas en un rack.
-- [ ] Integrar el botón «Grabar cinta» con el flujo de recorte, renderizado y guardado del motor original.
-- [ ] Aplicar el efecto VHS al archivo final y completar las pruebas de exportación.
+- [x] Conectar «Grabar cinta» al recorte, editor, renderizado y guardado del motor original.
+- [x] Incorporar scanlines opcionales al render final del sticker.
+- [ ] Compilar en Android y completar pruebas de exportación en dispositivo.
 
-La pantalla actual es una primera iteración funcional de la interfaz; el botón de grabación informa que la integración del render está pendiente y no simula una exportación terminada.
+La interfaz utiliza el motor de edición existente. El efecto VHS actual consiste en scanlines sutiles y se renderiza dentro del sticker cuando está activado. La compilación y las pruebas en dispositivo siguen pendientes.
 
 ## Desarrollo
 
