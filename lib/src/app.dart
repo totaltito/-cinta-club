@@ -167,6 +167,7 @@ class StickersAppState extends State<StickersApp> {
                       attachedAudioSource: args.originalAudioSource,
                       initialStartMs: args.initialStartMs,
                       initialDurationMs: args.initialDurationMs,
+                      vhsEffect: args.vhsEffect,
                     );
                   case CropPage.routeName:
                     final args = routeSettings.arguments as EditArguments;
@@ -176,6 +177,7 @@ class StickersAppState extends State<StickersApp> {
                       imagePath: args.mediaPath!,
                       returnCrop: args.returnResult,
                       attachedAudioSource: args.originalAudioSource,
+                      vhsEffect: args.vhsEffect,
                     );
                   case EditPage.routeName:
                     final args = routeSettings.arguments as EditArguments;
@@ -191,6 +193,7 @@ class StickersAppState extends State<StickersApp> {
                       originalAudioEndMs: args.originalAudioEndMs,
                       autoAttachAudio: args.autoAttachAudio,
                       openAudioSheetOnStart: args.openAudioSheetOnStart,
+                      vhsEffect: args.vhsEffect,
                     );
                   case StickerPackPage.routeName:
                     return StickerPackPage(routeSettings.arguments as StickerPack, () {
