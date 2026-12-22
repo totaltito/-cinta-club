@@ -1,6 +1,12 @@
 name: CI
 
 on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Rama que se quiere compilar"
+        required: true
+        default: "cinta-club-build"
   push:
     branches:
       - dev
@@ -10,7 +16,7 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write # Required for size-diff-action to post PR comments
+  pull-requests: write
 
 jobs:
   build:
@@ -19,6 +25,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -54,7 +62,15 @@ jobs:
             mv build/app/outputs/flutter-apk/app-release-unsigned.apk build/app/outputs/flutter-apk/app-release.apk
           fi
 
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinta-club-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
       - name: Calculate APK size difference
+        if: github.event_name == 'pull_request'
         uses: jacobras/size-diff-action@v2
         with:
           path: build/app/outputs/flutter-apk/app-release.apk
