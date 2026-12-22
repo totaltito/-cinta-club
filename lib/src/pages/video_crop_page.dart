@@ -34,6 +34,7 @@ class VideoCropPage extends StatefulWidget {
   final String? attachedAudioSource;
   final int? initialStartMs;
   final int? initialDurationMs;
+  final bool vhsEffect;
 
   const VideoCropPage({
     required this.pack,
@@ -46,6 +47,7 @@ class VideoCropPage extends StatefulWidget {
     this.attachedAudioSource,
     this.initialStartMs,
     this.initialDurationMs,
+    this.vhsEffect = true,
     super.key,
   });
 
@@ -684,6 +686,7 @@ class _VideoCropPageState extends State<VideoCropPage> {
           originalAudioStartMs: widget.attachedAudioSource != null ? 0 : ((!_isGif && _hasAudio) ? trimStartMs : null),
           originalAudioEndMs: widget.attachedAudioSource != null ? null : ((!_isGif && _range.end > _range.start && _hasAudio) ? clampedTrimEndMs : null),
           autoAttachAudio: widget.attachedAudioSource != null || (!_isGif && _hasAudio && _keepAudio),
+          vhsEffect: widget.vhsEffect,
           openAudioSheetOnStart: widget.openAudioSheetOnStart && (_isGif || !_hasAudio),
         ),
       );
