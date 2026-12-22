@@ -221,8 +221,11 @@ class _VideoCropPageState extends State<VideoCropPage> {
             final requestedDuration = widget.initialDurationMs ?? widget.maxInitialClipMs;
             if (durMs > 0 && requestedDuration != null && requestedDuration > 0) {
               final start = requestedStart.toDouble();
-              final end = math.min(durMs.toDouble(), start + requestedDuration.clamp(500, maxSoundStickerMs));
-              _range = RangeValues((start / durMs).clamp(0.0, 1.0), (end / durMs).clamp(0.02, 1.0));
+              final end = math.min(durMs.toDouble(), start + requestedDuration.clamp(500, maxSoundStickerMs).toDouble());
+              _range = RangeValues(
+                (start / durMs).clamp(0.0, 1.0).toDouble(),
+                (end / durMs).clamp(0.02, 1.0).toDouble(),
+              );
             }
             setState(() {
               _ready = true;
