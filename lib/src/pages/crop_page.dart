@@ -17,6 +17,7 @@ class CropPage extends StatefulWidget {
   final int index;
   final String imagePath;
   final bool returnCrop;
+  final String? attachedAudioSource;
   final GlobalKey<ExtendedImageEditorState> editorKey = GlobalKey<ExtendedImageEditorState>();
 
   CropPage({
@@ -24,6 +25,7 @@ class CropPage extends StatefulWidget {
     required this.index,
     required this.imagePath,
     this.returnCrop = false,
+    this.attachedAudioSource,
     super.key,
   });
 
@@ -268,6 +270,8 @@ class _CropPageState extends State<CropPage> with TickerProviderStateMixin {
             index: widget.index,
             mediaPath: output.path,
             returnResult: widget.returnCrop,
+            originalAudioSource: widget.attachedAudioSource,
+            autoAttachAudio: widget.attachedAudioSource != null,
           ),
         );
       } finally {
