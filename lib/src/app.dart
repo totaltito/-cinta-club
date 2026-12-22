@@ -10,6 +10,7 @@ import 'package:stickers/src/data/storage.dart';
 import 'package:stickers/src/dialogs/error_dialog.dart';
 import 'package:stickers/src/downloader/social_media_service.dart';
 import 'package:stickers/src/globals.dart';
+import 'package:stickers/src/pages/cinta_club_page.dart';
 import 'package:stickers/src/pages/crop_page.dart';
 import 'package:stickers/src/pages/edit_page.dart';
 import 'package:stickers/src/pages/fonts_manager_page.dart';
@@ -193,7 +194,7 @@ class StickersAppState extends State<StickersApp> {
                     });
                   case StickerPacksPage.routeName:
                   default:
-                    return const StickerPacksPage();
+                    return const CintaClubPage();
                 }
               },
             );
