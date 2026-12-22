@@ -47,7 +47,7 @@ class VideoCropPage extends StatefulWidget {
     this.attachedAudioSource,
     this.initialStartMs,
     this.initialDurationMs,
-    this.vhsEffect = true,
+    this.vhsEffect = false,
     super.key,
   });
 
