@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:stickers/src/audio/audio_service.dart';
 import 'package:stickers/src/data/load_store.dart';
@@ -191,10 +192,9 @@ class _CintaClubPageState extends State<CintaClubPage> {
           onSurface: _cream,
           onPrimary: _darkText,
         ),
-        textTheme: Theme.of(context).textTheme.apply(
+        textTheme: GoogleFonts.vt323TextTheme(Theme.of(context).textTheme).apply(
           bodyColor: _cream,
           displayColor: _cream,
-          fontFamily: 'VT323',
         ),
       ),
       child: Scaffold(
