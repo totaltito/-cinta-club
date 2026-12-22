@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - dev
+      - feature/cinta-club-vhs
   pull_request:
     branches:
       - dev
