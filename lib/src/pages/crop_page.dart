@@ -27,7 +27,7 @@ class CropPage extends StatefulWidget {
     required this.imagePath,
     this.returnCrop = false,
     this.attachedAudioSource,
-    this.vhsEffect = true,
+    this.vhsEffect = false,
     super.key,
   });
 
